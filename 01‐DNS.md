@@ -35,16 +35,24 @@ Se verificó el estado del servicio DNS mediante:
 
 `systemctl status named`
 
+<img width="791" height="441" alt="imagen6" src="https://github.com/user-attachments/assets/6a33fe7d-43c3-4b48-9a83-b6230508c966" />
+
 Se validó la zona con:
 
 `named-checkzone kefrt.lab /var/named/kefrt.lab.zone`
 
+<img width="787" height="77" alt="imagen7" src="https://github.com/user-attachments/assets/dc6cf042-b1d5-4248-ad65-e751ed50595f" />
+
 También se realizaron consultas DNS mediante:
 
 `dig @127.0.0.1 web.kefrt.lab`
+
+<img width="793" height="494" alt="imagen8" src="https://github.com/user-attachments/assets/2b2bba56-b97d-4b87-ac6c-72dbe15d72ed" />
 
 Se comprobó la resolución del dominio mediante:
 
 `getent hosts web.kefrt.lab`
 
 El dominio web.kefrt.lab resolvió correctamente a la dirección IP 10.0.2.15.
+
+<img width="698" height="76" alt="imagen9" src="https://github.com/user-attachments/assets/3b16f8bf-dffc-482a-957d-b8cb12c70bfe" />
