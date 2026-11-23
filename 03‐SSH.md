@@ -1,52 +1,53 @@
-# 03 - Servicio SSH
+# 03 - Servidor SSH
 
 ## 1. Arquitectura y requisitos
 
-El servicio SSH permite administrar el servidor de forma remota mediante una conexión segura.
+Se configuró el servicio SSH para permitir el acceso remoto seguro al servidor CentOS.
 
-**Sistema operativo:** CentOS Stream 10  
-**Servidor:** srv-kefrt  
-**Dominio:** ssh.kefrt.lab  
-**Dirección IP:** 10.0.2.15  
-**Servicio:** OpenSSH Server  
-**Puerto configurado:** 2222
+- Hostname: srv-kefrt
+- Dominio SSH: ssh.kefrt.lab
+- Dirección IP: 10.0.2.15
+- Usuario: kefrt
+- Puerto SSH personalizado: 2222
+- Archivo de configuración: /etc/ssh/sshd_config
 
 ## 2. Despliegue y configuración
 
-Se instaló el servicio SSH mediante:
+Se verificó la instalación del servicio SSH y se modificó su configuración para utilizar el puerto personalizado 2222.
 
-`sudo dnf install openssh-server -y`
+Se habilitó el servicio sshd para iniciar automáticamente y se comprobó su funcionamiento.
 
-Se configuró el servicio para utilizar el puerto personalizado 2222.
+Se realizó una copia de seguridad del archivo sshd_config antes de modificarlo.
 
-Se inició y habilitó el servicio:
+## 3. Seguridad SELinux/Firewall
 
-`sudo systemctl enable --now sshd`
+Se verificó el estado de SELinux mediante el comando `getenforce`.
 
-## 3. SELinux y firewall
+Se habilitó el puerto 2222/tcp en el firewall para permitir conexiones SSH mediante el puerto personalizado.
 
-Se verificó el estado de SELinux mediante:
+<img width="760" height="118" alt="imagen15" src="https://github.com/user-attachments/assets/eefc8951-d42d-41a6-a82d-e90b86ee1e41" />
 
-`getenforce`
-
-Resultado: Enforcing.
-
-Se configuró el firewall para permitir el puerto SSH personalizado.
 
 ## 4. Pruebas de aceptación y solución de problemas
 
-Se comprobó el estado del servicio:
+Se verificó el estado del servicio mediante `systemctl status sshd`.
 
-`sudo systemctl status sshd`
+<img width="786" height="481" alt="imagen13" src="https://github.com/user-attachments/assets/39b46376-9591-405c-8cd0-275fc7313f39" />
 
-Se verificó la resolución del dominio:
+Se comprobó el puerto configurado mediante:
 
-`getent hosts ssh.kefrt.lab`
+`grep -i '^Port' /etc/ssh/sshd_config`
 
-La conexión SSH se realiza utilizando el dominio y el puerto personalizado 2222.
+<img width="723" height="60" alt="imagen14" src="https://github.com/user-attachments/assets/dd62fa82-3854-47c9-a649-2313ec8da6ed" />
 
-## 5. Respaldo
+Se verificó el puerto permitido en el firewall mediante:
 
-Se guardó una copia de la configuración SSH en:
+`firewall-cmd --list-ports`
 
-`/root/respaldos/sshd_config`
+Finalmente, se comprobó la conexión SSH utilizando:
+
+`ssh -p 2222 kefrt@ssh.kefrt.lab`
+
+La conexión se realizó correctamente.
+
+<img width="762" height="60" alt="imagen16" src="https://github.com/user-attachments/assets/28f212ae-f785-4c7a-bb20-b0520c5e2c77" />
