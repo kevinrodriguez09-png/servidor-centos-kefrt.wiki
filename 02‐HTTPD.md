@@ -1,56 +1,44 @@
-# 01 - Servicio DNS
+# 02 - Servidor Web HTTPD
 
-## 1. Arquitectura y requisitos
+## 1. Arquitectura y Requisitos
 
-El servicio DNS permite traducir nombres de dominio en direcciones IP.
+Se implementó un servidor web utilizando Apache HTTPD para proporcionar acceso a una página web mediante el dominio web.kefrt.lab.
 
-**Dominio:** kefrt.lab  
-**Servidor DNS:** ns1.kefrt.lab  
-**Dirección IP:** 10.0.2.15  
-**Archivo de zona:** /var/named/kefrt.lab.zone
+- Hostname: srv-kefrt
+- Dominio web: web.kefrt.lab
+- Dirección IP: 10.0.2.15
+- Puerto HTTP: 80
+- Directorio web: /var/www/html/
+- Archivo principal: /var/www/html/index.html
 
-## 2. Despliegue y configuración
+## 2. Despliegue y Configuración
 
-Se instaló BIND mediante:
+Se instaló el servicio Apache HTTPD y se habilitó su inicio automático.
 
-`sudo dnf install bind bind-utils -y`
+Se configuró el contenido de la página web dentro del directorio /var/www/html/.
 
-Se configuró la zona directa kefrt.lab y los registros:
+Se inició el servicio mediante systemctl y se verificó su funcionamiento utilizando curl.
 
-- ns1 → 10.0.2.15
-- web → 10.0.2.15
-- ssh → 10.0.2.15
+## 3. Aseguramiento de Seguridad SELinux/Firewall
 
-Se verificó la configuración con:
+Se habilitó el servicio HTTP en el firewall para permitir el acceso a la página web mediante el puerto 80.
 
-`sudo named-checkconf`
+Se comprobó que SELinux permaneciera en modo Enforcing, manteniendo las protecciones del sistema.
 
-`sudo named-checkzone kefrt.lab /var/named/kefrt.lab.zone`
+## 4. Pruebas de Aceptación y Troubleshooting
 
-## 3. SELinux y firewall
+Se comprobó el estado del servidor web mediante:
 
-Se habilitó el servicio DNS en el firewall.
+`systemctl status httpd`
 
-Se verificó SELinux mediante:
+Se verificó la respuesta HTTP utilizando:
 
-`getenforce`
+`curl -I http://web.kefrt.lab`
 
-Resultado: Enforcing.
+Se obtuvo una respuesta HTTP 200 OK.
 
-## 4. Pruebas de aceptación y solución de problemas
+Finalmente, se ingresó desde Firefox al dominio:
 
-Se realizaron consultas DNS mediante:
+`http://web.kefrt.lab`
 
-`dig @127.0.0.1 web.kefrt.lab`
-
-También se comprobó la resolución con:
-
-`getent hosts web.kefrt.lab`
-
-Se verificó que el nombre web.kefrt.lab resolviera a la dirección 10.0.2.15.
-
-## 5. Respaldo
-
-Se guardó una copia del archivo de zona en:
-
-`/root/respaldos/kefrt.lab.zone`
+La página web se visualizó correctamente.
