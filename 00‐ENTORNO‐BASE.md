@@ -22,6 +22,8 @@ Se verificó el estado de SELinux mediante:
 
 `getenforce`
 
+<img width="762" height="60" alt="imagen17" src="https://github.com/user-attachments/assets/693faf82-975b-4b22-8550-9ea80927eb49" />
+
 Resultado: Enforcing.
 
 Se habilitaron los servicios necesarios en el firewall:
@@ -29,6 +31,8 @@ Se habilitaron los servicios necesarios en el firewall:
 - DNS
 - HTTP
 - SSH
+
+<img width="788" height="126" alt="imagen18" src="https://github.com/user-attachments/assets/e43b2825-9214-4e20-9436-94893778469f" />
 
 ## 4. Pruebas de aceptación
 
@@ -38,12 +42,11 @@ Se habilitaron los servicios necesarios en el firewall:
 2. Nombre del servidor 
 <img width="721" height="40" alt="imagen2" src="https://github.com/user-attachments/assets/87fd13e0-afe0-4242-a23f-fa85d706e6bf" />
 
-3. Dirección IP
-<img width="797" height="115" alt="imagen3-png" src="https://github.com/user-attachments/assets/72f9a926-3de5-40d2-815f-b63a7891e623" />
-
 Se realizaron las siguientes comprobaciones:
 
 - Verificación de conectividad mediante ping.
+
+<img width="797" height="115" alt="imagen3-png" src="https://github.com/user-attachments/assets/72f9a926-3de5-40d2-815f-b63a7891e623" />
 
 - Comprobación del servicio DNS.
 - Verificación del servicio HTTPD.
@@ -52,4 +55,7 @@ Se realizaron las siguientes comprobaciones:
 
 ## 5. Respaldos
 
-Se creó la carpeta `/root/respaldos` para almacenar copias de seguridad de las configuraciones DNS, HTTPD y SSH.
+Se creó la carpeta `
+/root/respaldos` para almacenar copias de seguridad de las configuraciones DNS, HTTPD y SSH.
+
+<img width="770" height="123" alt="imagen5" src="https://github.com/user-attachments/assets/4a955e34-15ba-4b6e-b19a-86cb7dce62c6" />
