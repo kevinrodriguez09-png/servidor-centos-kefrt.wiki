@@ -32,9 +32,19 @@ Se habilitaron los servicios necesarios en el firewall:
 
 ## 4. Pruebas de aceptación
 
+1. Identificación del usuario
+<img width="723" height="48" alt="imagen1" src="https://github.com/user-attachments/assets/12fe021f-7622-4d41-83ec-c03fdabcaea4" />
+
+2. Nombre del servidor 
+<img width="721" height="40" alt="imagen2" src="https://github.com/user-attachments/assets/87fd13e0-afe0-4242-a23f-fa85d706e6bf" />
+
+3. Dirección IP
+<img width="797" height="115" alt="imagen3-png" src="https://github.com/user-attachments/assets/72f9a926-3de5-40d2-815f-b63a7891e623" />
+
 Se realizaron las siguientes comprobaciones:
 
 - Verificación de conectividad mediante ping.
+
 - Comprobación del servicio DNS.
 - Verificación del servicio HTTPD.
 - Comprobación del servicio SSH.
