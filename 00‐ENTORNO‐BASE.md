@@ -46,7 +46,7 @@ Se realizaron las siguientes comprobaciones:
 
 - Verificación de conectividad mediante ping.
 
-<img width="797" height="115" alt="imagen3-png" src="https://github.com/user-attachments/assets/72f9a926-3de5-40d2-815f-b63a7891e623" />
+<img width="795" height="386" alt="imagen4" src="https://github.com/user-attachments/assets/b016b275-70cc-4c5a-b392-31d6d7fb0af4" />
 
 - Comprobación del servicio DNS.
 - Verificación del servicio HTTPD.
